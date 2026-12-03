@@ -20,9 +20,13 @@ export function Hero() {
           quality={85}
           className="object-cover object-center md:object-[center_35%]"
         />
-        {/* Mobile: fade the bottom of the image band into navy */}
+        {/* Mobile: fade the top and bottom of the image band into navy */}
+        <div className="md:hidden absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-navy to-transparent" />
         <div className="md:hidden absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy to-transparent" />
       </div>
+
+      {/* Desktop: top fade blends the image into the header */}
+      <div className="hidden md:block absolute inset-x-0 top-0 h-[440px] z-0 pointer-events-none bg-gradient-to-b from-navy from-[120px] via-navy/50 via-[250px] to-transparent" />
 
       {/* Desktop: bottom and left fades keep the text readable over the skyline */}
       <div className="hidden md:block absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-navy from-5% via-navy/75 via-40% to-transparent to-75%" />
