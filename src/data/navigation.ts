@@ -52,6 +52,7 @@ export const mainNavItems: NavItem[] = [
     href: '/services',
     children: serviceDropdownItems,
   },
+  { label: 'Software & Technology', href: '/software-website-development' },
   { label: 'Who We Serve', href: '/who-we-serve' },
   { label: 'Where We Work', href: '/where-we-work' },
   { label: 'Meet Our Team', href: '/team' },
