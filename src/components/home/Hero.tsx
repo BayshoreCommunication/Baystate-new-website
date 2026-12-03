@@ -7,10 +7,10 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative md:min-h-[max(640px,min(92vh,1080px))] bg-navy flex items-end px-6 sm:px-10 lg:px-[60px] pb-12 sm:pb-20 overflow-hidden pt-[calc(104px+34vw)] sm:pt-[calc(120px+34vw)] md:pt-[160px]"
+      className="relative min-h-[max(600px,min(92svh,1080px))] bg-navy flex items-end px-6 sm:px-10 lg:px-[60px] pb-12 sm:pb-20 overflow-hidden pt-[136px] sm:pt-[160px]"
     >
-      {/* Background Image: full-width band under the header on mobile, full-bleed from md up */}
-      <div className="absolute inset-x-0 top-[104px] sm:top-[120px] aspect-[2/1] md:aspect-auto md:top-0 md:bottom-0 z-0">
+      {/* Background Image: full-bleed on every screen size */}
+      <div className="absolute inset-0 z-0">
         <Image
           src="/images/hero-skyline.jpg"
           alt=""
@@ -18,18 +18,17 @@ export function Hero() {
           priority
           sizes="100vw"
           quality={85}
-          className="object-cover object-center md:object-[center_35%]"
+          className="object-cover object-[60%_center] md:object-[center_35%]"
         />
-        {/* Mobile: fade the top and bottom of the image band into navy */}
-        <div className="md:hidden absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-navy to-transparent" />
-        <div className="md:hidden absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy to-transparent" />
       </div>
 
-      {/* Desktop: top fade blends the image into the header */}
-      <div className="hidden md:block absolute inset-x-0 top-0 h-[440px] z-0 pointer-events-none bg-gradient-to-b from-navy from-[120px] via-navy/50 via-[250px] to-transparent" />
+      {/* Top fade blends the image into the header (header is 104px on mobile, 120px from sm) */}
+      <div className="absolute inset-x-0 top-0 h-[300px] sm:h-[380px] md:h-[440px] z-0 pointer-events-none bg-gradient-to-b from-navy from-[104px] sm:from-[120px] via-navy/50 via-[200px] sm:via-[240px] md:via-[250px] to-transparent" />
 
-      {/* Desktop: bottom and left fades keep the text readable over the skyline */}
-      <div className="hidden md:block absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-navy from-5% via-navy/75 via-40% to-transparent to-75%" />
+      {/* Bottom fade keeps the text readable over the skyline */}
+      <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-navy from-5% via-navy/75 via-40% to-transparent to-75%" />
+
+      {/* Left fade for wider screens, where the text sits on the left */}
       <div className="hidden md:block absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-navy/80 via-navy/30 via-45% to-transparent to-70%" />
 
       {/* Hero Content */}
