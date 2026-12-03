@@ -3,9 +3,9 @@ export const siteConfig = {
   shortName: 'Baystate Planning',
   url: 'https://www.baystateplanning.com/',
   tagline: 'Plans your community can use',
-  heroHeading: 'Plans your community can use',
+  heroHeading: 'Smarter Planning, Innovative Technology. Stronger Communities.',
   heroSubheading:
-    'We help local governments, housing authorities, nonprofits, and builders across the United States turn big goals into approved, funded, and workable plans.',
+    'We help governments, housing authorities, nonprofits, and businesses nationwide turn complex challenges into actionable plans, custom-built software, modern websites, and innovative digital solutions.',
   description:
     'Baystate Planning & Consulting Group helps cities, counties, towns, housing authorities, and nonprofits nationwide with planning, zoning, housing, and grants.',
   metaDescription:
