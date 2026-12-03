@@ -9,7 +9,7 @@ export function SoftwareHero() {
   const { primaryCta, secondaryCta } = softwarePageConfig;
 
   return (
-    <div className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 bg-navy overflow-hidden">
+    <div className="relative pt-40 sm:pt-48 pb-16 sm:pb-24 bg-navy overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src={softwarePageConfig.heroImage}
