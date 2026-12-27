@@ -57,6 +57,7 @@ export const mainNavItems: NavItem[] = [
   { label: 'Where We Work', href: '/where-we-work' },
   { label: 'Meet Our Team', href: '/team' },
   { label: 'Work With Us', href: '/work-with-us' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact Us', href: '/#contact', isCta: true },
 ];
 
@@ -67,5 +68,6 @@ export const footerLinks: FooterLink[] = [
   { label: 'Where We Work', href: '/where-we-work' },
   { label: 'Meet Our Team', href: '/team' },
   { label: 'Work With Us', href: '/work-with-us' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/#contact' },
 ];

@@ -5,6 +5,7 @@ import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { SupportingCommunitiesSection } from "@/components/home/SupportingCommunitiesSection";
 import { MissionSection } from "@/components/home/MissionSection";
+import { BlogSection } from "@/components/home/BlogSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { siteConfig } from "@/data/site";
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       <ServicesSection />
       <SupportingCommunitiesSection />
       <MissionSection />
+      <BlogSection />
       <ContactSection />
     </main>
   );

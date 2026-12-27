@@ -2,14 +2,25 @@ export interface BlogAuthor {
   name: string;
   role: string;
   image?: string;
+  bio?: string;
+}
+
+export interface BlogSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
 }
 
 export interface BlogPost {
   slug: string;
   title: string;
+  subtitle?: string;
   excerpt: string;
-  content: string[];
+  keyTakeaways?: string[];
+  sections?: BlogSection[];
+  content?: string[];
   date: string;
+  publishedIso?: string;
   author: BlogAuthor;
   category: string;
   readTime: string;
@@ -18,4 +29,3 @@ export interface BlogPost {
   tags: string[];
   featured?: boolean;
 }
-

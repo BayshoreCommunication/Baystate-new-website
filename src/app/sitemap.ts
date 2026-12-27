@@ -79,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => {
-    const parsedDate = new Date(post.date);
+    const parsedDate = new Date(post.publishedIso || post.date);
     return {
       url: `${baseUrl}/blog/${post.slug}`,
       lastModified: Number.isNaN(parsedDate.getTime()) ? now : parsedDate,

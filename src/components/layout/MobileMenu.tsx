@@ -115,6 +115,10 @@ export function MobileMenu() {
               );
             }
 
+            const isActive =
+              pathname === item.href ||
+              (item.href === "/blog" && pathname.startsWith("/blog"));
+
             return (
               <Link
                 key={item.label}
@@ -122,7 +126,7 @@ export function MobileMenu() {
                 onClick={() => setIsOpen(false)}
                 className={cn(
                   "py-2 text-sm text-white/80 hover:text-white",
-                  pathname === item.href && "text-terracotta font-medium",
+                  isActive && "text-terracotta font-medium",
                 )}
               >
                 {item.label}

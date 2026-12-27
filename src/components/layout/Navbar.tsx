@@ -55,14 +55,14 @@ export function Navbar() {
   }, []);
 
   return (
-    <ul className="hidden xl:flex items-center gap-6 2xl:gap-7 list-none m-0 p-0">
+    <ul className="hidden xl:flex items-center gap-4 xl:gap-5 2xl:gap-6 list-none m-0 p-0">
       {mainNavItems.map((item) => {
         if (item.isCta) {
           return (
-            <li key={item.label}>
+            <li key={item.label} className="shrink-0">
               <Link
                 href={item.href}
-                className="bg-terracotta hover:bg-terracotta-light active:scale-95 text-white px-5 py-2.5 rounded text-[13px] font-medium tracking-[0.04em] transition-all duration-200 shadow-sm hover:shadow-[0_4px_16px_rgba(181,99,74,0.35)]"
+                className="bg-terracotta hover:bg-terracotta-light active:scale-95 text-white px-5 py-2.5 rounded text-[13px] font-medium tracking-[0.04em] whitespace-nowrap transition-all duration-200 shadow-sm hover:shadow-[0_4px_16px_rgba(181,99,74,0.35)]"
               >
                 {item.label}
               </Link>
@@ -85,7 +85,7 @@ export function Navbar() {
                 onClick={handleItemClick}
                 onFocus={handleMouseEnter}
                 className={cn(
-                  "text-[13px] tracking-[0.04em] font-normal transition-colors duration-200 inline-flex items-center gap-1.5 py-1",
+                  "text-[13px] tracking-[0.04em] font-normal whitespace-nowrap transition-colors duration-200 inline-flex items-center gap-1.5 py-1",
                   isServicesActive || isDropdownOpen
                     ? "text-white font-medium"
                     : "text-white/75 hover:text-white",
@@ -165,14 +165,16 @@ export function Navbar() {
           );
         }
 
-        const isActive = pathname === item.href;
+        const isActive =
+          pathname === item.href ||
+          (item.href === "/blog" && pathname.startsWith("/blog"));
 
         return (
-          <li key={item.label}>
+          <li key={item.label} className="shrink-0">
             <Link
               href={item.href}
               className={cn(
-                "text-[13px] tracking-[0.04em] font-normal transition-colors duration-200 relative py-1 hover:text-white after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-terracotta after:transition-all after:duration-200 hover:after:w-full",
+                "text-[13px] tracking-[0.04em] font-normal whitespace-nowrap transition-colors duration-200 relative py-1 hover:text-white after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-terracotta after:transition-all after:duration-200 hover:after:w-full",
                 isActive
                   ? "text-white font-medium after:w-full"
                   : "text-white/75",
