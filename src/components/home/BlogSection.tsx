@@ -46,7 +46,7 @@ export function BlogSection() {
               href="/blog"
               className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-navy hover:text-terracotta border border-warm-gray hover:border-terracotta/40 bg-white px-5 py-3 rounded transition-all duration-200 shadow-xs"
             >
-              <span>View All Articles</span>
+              <span>View All Blogs</span>
               <ArrowRight className="w-4 h-4 text-terracotta transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </ScrollReveal>

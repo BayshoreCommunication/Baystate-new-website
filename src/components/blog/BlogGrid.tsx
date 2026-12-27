@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Check, MoreHorizontal, Search, X } from "lucide-react";
 import { BlogPost } from "@/types/blog";
 import { BlogCard } from "./BlogCard";
 import { blogCategories } from "@/data/blog";
@@ -15,6 +15,96 @@ interface BlogGridProps {
 export function BlogGrid({ posts }: BlogGridProps) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState<number>(5);
+  const [moreOpen, setMoreOpen] = useState(false);
+
+  const pillsWrapperRef = useRef<HTMLDivElement>(null);
+  const measureRowRef = useRef<HTMLDivElement>(null);
+  const moreMeasureRef = useRef<HTMLSpanElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const wrapper = pillsWrapperRef.current;
+    const measureRow = measureRowRef.current;
+    if (!wrapper || !measureRow) return;
+
+    const calculateVisible = () => {
+      const availableWidth = wrapper.clientWidth;
+      if (availableWidth <= 0) return;
+
+      const pillNodes = Array.from(
+        measureRow.querySelectorAll<HTMLElement>("[data-measure-pill]"),
+      );
+      if (pillNodes.length === 0) return;
+
+      const gap = 8; // gap-2 (8px)
+      const moreBtnWidth = moreMeasureRef.current?.offsetWidth ?? 44;
+      const pillWidths = pillNodes.map((el) => el.offsetWidth);
+
+      const totalWidth = pillWidths.reduce(
+        (sum, w, idx) => sum + w + (idx > 0 ? gap : 0),
+        0,
+      );
+
+      if (totalWidth <= availableWidth) {
+        setVisibleCount(pillWidths.length);
+        return;
+      }
+
+      let used = 0;
+      let count = 0;
+      for (let i = 0; i < pillWidths.length; i++) {
+        const nextWidth = used + (i > 0 ? gap : 0) + pillWidths[i];
+        if (nextWidth + gap + moreBtnWidth <= availableWidth) {
+          used = nextWidth;
+          count++;
+        } else {
+          break;
+        }
+      }
+
+      setVisibleCount(Math.max(1, count));
+    };
+
+    calculateVisible();
+
+    const observer = new ResizeObserver(() => {
+      calculateVisible();
+    });
+    observer.observe(wrapper);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setMoreOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMoreOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [moreOpen]);
+
+  const visibleCategories = blogCategories.slice(0, visibleCount);
+  const overflowCategories = blogCategories.slice(visibleCount);
+  const isOverflowSelected = overflowCategories.includes(selectedCategory);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -55,30 +145,113 @@ export function BlogGrid({ posts }: BlogGridProps) {
   const resetFilters = () => {
     setSelectedCategory("All");
     setSearchQuery("");
+    setMoreOpen(false);
   };
 
   return (
     <div className="space-y-10 sm:space-y-12">
       {/* Filter & Search Bar */}
-      <ScrollReveal className="space-y-6">
+      <ScrollReveal className="space-y-6 relative z-30">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          {/* Category Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            {blogCategories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={cn(
-                  "text-xs sm:text-[13px] font-medium tracking-[0.02em] px-4 py-2 rounded-full transition-all duration-200 border",
-                  selectedCategory === cat
-                    ? "bg-terracotta text-white border-terracotta shadow-sm"
-                    : "bg-warm-white text-navy border-warm-gray hover:border-terracotta/50",
-                )}
+          {/* Single-line Category Pills + 3-dot More Button */}
+          <div ref={pillsWrapperRef} className="relative flex-1 min-w-0">
+            {/* Hidden measurement row */}
+            <div
+              ref={measureRowRef}
+              aria-hidden="true"
+              className="flex items-center gap-2 invisible pointer-events-none absolute top-0 left-0 whitespace-nowrap -z-10"
+            >
+              {blogCategories.map((cat) => (
+                <span
+                  key={cat}
+                  data-measure-pill
+                  className="text-xs sm:text-[13px] font-medium tracking-[0.02em] px-4 py-2 rounded-full border whitespace-nowrap"
+                >
+                  {cat}
+                </span>
+              ))}
+              <span
+                ref={moreMeasureRef}
+                className="inline-flex items-center justify-center px-3 py-2 rounded-full border text-xs sm:text-[13px]"
               >
-                {cat}
-              </button>
-            ))}
+                <MoreHorizontal className="w-4 h-4" />
+              </span>
+            </div>
+
+            {/* Actual single-line pills */}
+            <div className="flex items-center gap-2 flex-nowrap">
+              {visibleCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(cat);
+                    setMoreOpen(false);
+                  }}
+                  className={cn(
+                    "text-xs sm:text-[13px] font-medium tracking-[0.02em] px-4 py-2 rounded-full transition-all duration-200 border whitespace-nowrap shrink-0",
+                    selectedCategory === cat
+                      ? "bg-terracotta text-white border-terracotta shadow-sm"
+                      : "bg-warm-white text-navy border-warm-gray hover:border-terracotta/50",
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+
+              {overflowCategories.length > 0 && (
+                <div ref={dropdownRef} className="relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setMoreOpen((prev) => !prev)}
+                    aria-label="More categories"
+                    aria-expanded={moreOpen}
+                    title={
+                      isOverflowSelected
+                        ? `Category: ${selectedCategory}`
+                        : "More categories"
+                    }
+                    className={cn(
+                      "inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full transition-all duration-200 border whitespace-nowrap",
+                      isOverflowSelected || moreOpen
+                        ? "bg-terracotta text-white border-terracotta shadow-sm"
+                        : "bg-warm-white text-navy border-warm-gray hover:border-terracotta/50",
+                    )}
+                  >
+                    <MoreHorizontal className="w-4 h-4" />
+                  </button>
+
+                  {moreOpen && (
+                    <div className="absolute left-0 lg:right-0 lg:left-auto top-full mt-2 min-w-[210px] bg-white rounded-xl p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.14)] border border-warm-gray z-50">
+                      {overflowCategories.map((cat) => {
+                        const isActive = selectedCategory === cat;
+                        return (
+                          <button
+                            key={cat}
+                            type="button"
+                            onClick={() => {
+                              setSelectedCategory(cat);
+                              setMoreOpen(false);
+                            }}
+                            className={cn(
+                              "w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg text-left text-[13px] transition-colors",
+                              isActive
+                                ? "bg-[#FDF8F5] text-terracotta font-medium"
+                                : "text-navy hover:bg-warm-white hover:text-terracotta",
+                            )}
+                          >
+                            <span className="whitespace-nowrap">{cat}</span>
+                            {isActive && (
+                              <Check className="w-3.5 h-3.5 text-terracotta shrink-0" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Search Input */}
